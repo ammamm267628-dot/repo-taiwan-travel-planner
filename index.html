@@ -3,16 +3,393 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>島嶼慢遊｜台灣特色景點 × 行程規劃器</title>
-<meta name="description" content="精選台灣24個特色景點真實照片與介紹：台北101、九份、日月潭、阿里山、太魯閣、墾丁、澎湖、蘭嶼。用免費行程規劃器依天數排好你的台灣之旅，估算時間與預算，一鍵列印或分享。">
-<meta name="keywords" content="台灣旅遊,台灣景點,行程規劃,九份,日月潭,太魯閣,阿里山,墾丁,澎湖,蘭嶼">
+<title>台灣旅遊景點推薦與行程規劃｜島嶼慢遊 38個特色景點、夜市美食、地圖與預算估算</title>
+<meta name="description" content="台灣旅遊必去景點推薦：38個特色景點真實照片，台北101、九份老街、日月潭、阿里山、太魯閣、墾丁、澎湖、蘭嶼、士林夜市、逢甲夜市。免費行程規劃器排1-7天行程、地圖標記、預算估算、訂房體驗連結，一鍵列印分享。">
+<meta name="keywords" content="台灣旅遊,台灣景點推薦,台灣自由行,行程規劃,台北景點,九份,日月潭,阿里山,太魯閣,墾丁,澎湖,蘭嶼,士林夜市,逢甲夜市,花園夜市,基隆廟口,台灣美食,夜市美食,親子旅遊,環島行程">
 <meta property="og:type" content="website">
 <meta property="og:title" content="島嶼慢遊｜台灣特色景點 × 行程規劃器">
-<meta property="og:description" content="24個台灣特色景點真實照片，免費規劃你的台灣旅行行程，估算時間與預算。">
+<meta property="og:description" content="38個台灣特色景點與四大夜市真實照片，免費規劃1-7天台灣旅行行程，地圖、預算、訂房體驗一次搞定。">
 <meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Jiufen%2C%20November%2027%2C%202024%20-%20181.jpg?width=1600">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>">
+<meta name="robots" content="index,follow">
+<meta name="author" content="島嶼慢遊 Taiwan">
+<link rel="canonical" href="https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/">
+<meta property="og:url" content="https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/">
+<meta property="og:site_name" content="島嶼慢遊 Taiwan">
+<meta property="og:image:alt" content="九份山城燈火與山海夜色">
+<meta name="twitter:title" content="島嶼慢遊｜台灣38個特色景點 × 免費行程規劃器">
+<meta name="twitter:description" content="台北101、九份、日月潭、太魯閣、墾丁、澎湖、蘭嶼與四大夜市，38個景點真實照片，免費排1-7天台灣行程並估算預算。">
+<meta name="twitter:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Jiufen%2C%20November%2027%2C%202024%20-%20181.jpg?width=1600">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "name": "島嶼慢遊 Taiwan",
+   "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/",
+   "inLanguage": "zh-TW",
+   "description": "台灣特色景點行銷與免費行程規劃器：38個景點真實照片、夜市美食、地圖、預算估算與1-7天行程規劃。",
+   "publisher": {
+    "@type": "Organization",
+    "name": "島嶼慢遊 Taiwan"
+   }
+  },
+  {
+   "@type": "ItemList",
+   "name": "台灣38個特色景點",
+   "numberOfItems": 38,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "台北101",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "國立故宮博物院",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "艋舺龍山寺",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "九份老街",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "陽明山國家公園",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "淡水漁人碼頭",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "野柳地質公園",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "太平山國家森林遊樂區",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "臺中國家歌劇院",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "高美濕地",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "日月潭",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "清境農場",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 13,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "鹿港龍山寺與老街",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 14,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "阿里山國家森林遊樂區",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 15,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "赤崁樓",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 16,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "安平古堡",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 17,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "高雄駁二藝術特區",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 18,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "墾丁鵝鑾鼻燈塔",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 19,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "太魯閣峽谷",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 20,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "清水斷崖",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 21,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "七星潭",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 22,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "三仙台",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 23,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "澎湖跨海大橋",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 24,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "蘭嶼（達悟族之島）",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 25,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "士林夜市",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 26,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "西門町",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 27,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "基隆廟口夜市",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 28,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "礁溪溫泉",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 29,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "貓空纜車與茶園",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 30,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "逢甲夜市",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 31,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "苗栗勝興車站",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 32,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "故宮南院",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 33,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "台南花園夜市",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 34,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "奇美博物館",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 35,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "佛光山佛陀紀念館",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 36,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "台東池上伯朗大道",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 37,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "澎湖奎壁山摩西分海",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 38,
+     "item": {
+      "@type": "TouristAttraction",
+      "name": "金門莒光樓",
+      "url": "https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/#attractions"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,9 +399,12 @@
     <a class="brand" href="#">🏝️ 島嶼慢遊 Taiwan</a>
     <nav aria-label="主要導覽">
       <a href="#attractions">特色景點</a>
+      <a href="#map-section">景點地圖</a>
+      <a href="#food">夜市美食</a>
       <a href="#planner">行程規劃器</a>
       <a href="#presets">精選路線</a>
       <a href="#credits">圖片授權</a>
+      <button class="btn btn-ghost nav-theme" id="btn-theme" type="button" aria-pressed="false">🌙 深色</button>
     </nav>
   </div>
 </header>
@@ -34,9 +414,14 @@
   <div class="hero-inner">
     <p class="eyebrow">TAIWAN · 寶島之旅</p>
     <h1>從台北101到蘭嶼，<br>把台灣排進你的假期</h1>
-    <p>24 個特色景點真實照片、交通與預算全整理。挑景點、排天數、算預算，三分鐘完成專屬於你的台灣行程。</p>
+    <p>38 個特色景點與四大夜市真實照片、交通與預算全整理。挑景點、排天數、算預算，三分鐘完成專屬於你的台灣自由行。</p>
     <a class="btn btn-primary" href="#planner">開始規劃行程</a>
     <a class="btn" href="#attractions">先逛景點</a>
+    <p class="share-row">分享給旅伴：
+      <a class="btn btn-ghost share-btn" id="share-line" href="#" target="_blank" rel="noopener">LINE</a>
+      <a class="btn btn-ghost share-btn" id="share-fb" href="#" target="_blank" rel="noopener">Facebook</a>
+      <a class="btn btn-ghost share-btn" id="share-x" href="#" target="_blank" rel="noopener">X</a>
+    </p>
   </div>
 </section>
 
@@ -45,11 +430,33 @@
     <h2>為什麼是台灣？</h2>
     <p class="lead">三萬六千平方公里裡，塞滿了三千公尺高山、世界級峽谷、百年老街與離島海景。高鐵與台鐵串起全島，夜市美食密度全球第一——這是全世界最容易自助旅行的島嶼之一。</p>
     <div class="stats">
-      <div class="stat"><b>24</b>精選特色景點</div>
+      <div class="stat"><b>38</b>精選特色景點</div>
       <div class="stat"><b>5 大區</b>北中南東與離島</div>
       <div class="stat"><b>1–7 天</b>彈性行程規劃</div>
       <div class="stat"><b>NT$ 預算</b>自動估算總花費</div>
     </div>
+  </section>
+
+
+  <section class="block" id="why" aria-label="適合誰與熱門搜尋">
+    <h2>適合誰來玩？</h2>
+    <div class="audience">
+      <article class="mini-card"><h3>🧳 第一次台灣自由行</h3><p>台北101、西門町、九份、士林夜市先排起來，捷運與台鐵就能串起北台灣經典三天。</p></article>
+      <article class="mini-card"><h3>👨‍👩‍👧 親子家庭</h3><p>故宮、貓空纜車、野柳、礁溪溫泉與奇美博物館，步調放慢、雨天也有備案。</p></article>
+      <article class="mini-card"><h3>🍜 美食獵人</h3><p>士林、逢甲、花園、基隆廟口四大夜市一次收集，台南小吃與鹿港老街吃好吃滿。</p></article>
+      <article class="mini-card"><h3>🏝️ 離島與環島玩家</h3><p>澎湖摩西分海、蘭嶼飛魚季、金門戰地史蹟與花東縱谷，排一趟真正的環島假期。</p></article>
+    </div>
+    <h3 class="kw-title">熱門搜尋</h3>
+    <p class="kw-chips">
+      <button type="button" data-kw="夜市">台灣夜市推薦</button>
+      <button type="button" data-kw="溫泉">溫泉景點</button>
+      <button type="button" data-kw="老街">老街一日遊</button>
+      <button type="button" data-kw="親子">親子景點</button>
+      <button type="button" data-kw="夕陽">夕陽景點</button>
+      <button type="button" data-kw="博物館">博物館</button>
+      <button type="button" data-kw="海島">離島旅遊</button>
+      <button type="button" data-kw="美食">美食之旅</button>
+    </p>
   </section>
 
   <section class="block" id="presets">
@@ -60,7 +467,18 @@
       <button class="btn" data-preset="central">🏔️ 中台灣 3 天</button>
       <button class="btn" data-preset="south">🌴 南台灣 3 天</button>
       <button class="btn" data-preset="east">🌊 花東 3 天</button>
+      <button class="btn" data-preset="food">🍜 美食夜市 3 天</button>
+      <button class="btn" data-preset="islands">🏝️ 離島跳島 4 天</button>
+      <button class="btn" data-preset="family">👨‍👩‍👧 親子輕鬆 3 天</button>
     </div>
+  </section>
+
+
+  <section class="block" id="map-section">
+    <h2>台灣景點地圖</h2>
+    <p class="lead">38 個景點一次看：點地圖標記看名稱、停留時間與預算，還可以直接加入你的行程。</p>
+    <div id="map" role="application" aria-label="台灣38個特色景點地圖"></div>
+    <p class="empty">地圖資料 © OpenStreetMap contributors；標記位置為景點概略座標，導航請以 Google 地圖連結為準。</p>
   </section>
 
   <section class="block" id="attractions">
@@ -84,7 +502,14 @@
       </label>
       <span id="result-count" role="status"></span>
     </form>
-    <div class="cards" id="cards"></div>
+    <div class="cards" id="cards"><p class="empty">景點資料載入中…</p></div>
+  </section>
+
+
+  <section class="block" id="food">
+    <h2>台灣美食必吃・夜市小吃清單</h2>
+    <p class="lead">來台灣自由行，夜市美食是行程的一半。士林夜市、逢甲夜市、台南花園夜市、基隆廟口四大夜市必吃清單先收藏，排進行程卡一起走。</p>
+    <div class="audience" id="food-cards"><p class="empty">美食清單載入中…</p></div>
   </section>
 
   <section class="block" id="planner">
@@ -140,6 +565,20 @@
 <li><a href="https://commons.wikimedia.org/wiki/File%3ATaitung-County_Taiwan_Sansiantai-Bridge-01.jpg" target="_blank" rel="noopener">sanxiantai.jpg</a> — CEphoto, Uwe Aranas，CC BY-SA 3.0（Wikimedia Commons）</li>
 <li><a href="https://commons.wikimedia.org/wiki/File%3APenghu_Great_Bridge_20150619.jpg" target="_blank" rel="noopener">penghu.jpg</a> — 翁維德 (Wei-Te Wong)，CC BY-SA 2.0（Wikimedia Commons）</li>
 <li><a href="https://commons.wikimedia.org/wiki/File%3ALanyu_landscape_-_Taiwan.jpg" target="_blank" rel="noopener">lanyu.jpg</a> — 白士 李，CC BY 2.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AShilin_Night_Market_02.jpg" target="_blank" rel="noopener">shilin-night-market.jpg</a> — Exec8，CC BY-SA 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AXimending_rainbow_crossing_201910.jpg" target="_blank" rel="noopener">ximending.jpg</a> — Volksabstimmung，CC BY-SA 2.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AKeelung_Miaokou_Night_Market_Entrance_20240215.jpg" target="_blank" rel="noopener">keelung-miaokou.jpg</a> — Bigmorr，CC0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AJiaosi_Hot_Spring_Hotels.jpg" target="_blank" rel="noopener">jiaoxi.jpg</a> — User:KasugaHuang，CC BY 2.5（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ATaipei_Taiwan_Maokong-Gondola-01.jpg" target="_blank" rel="noopener">maokong.jpg</a> — CEphoto, Uwe Aranas，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AFeng_Chia_Night_Market_2022.jpg" target="_blank" rel="noopener">fengjia-night-market.jpg</a> — Ji Soo Song，CC BY 2.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AStation_building_of_Shengxing_railway_station_in_Miaoli_2010-06-02.jpg" target="_blank" rel="noopener">shengxing-station.jpg</a> — Cheng-en Cheng，CC BY-SA 2.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ASouthern_Branch_of_the_National_Palace_Museum_20230126.jpg" target="_blank" rel="noopener">npm-south.jpg</a> — S8321414，CC BY-SA 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AThe_Garden_Night_Market_in_Tainan_2014-05-29.jpg" target="_blank" rel="noopener">garden-night-market.jpg</a> — 褒忠國中 雲端網，CC BY 2.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AChimei_Museum_20190210.jpg" target="_blank" rel="noopener">chimei-museum.jpg</a> — Deon，CC BY-SA 2.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AKaohsiung_Fo_Guang_Shan_Buddha_Memorial_Centre_03.jpg" target="_blank" rel="noopener">foguangshan.jpg</a> — Zairon，CC BY-SA 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3A2023-09-13_Mr._Brown_Avenue.jpg" target="_blank" rel="noopener">chishang.jpg</a> — Tze Chiang Hao，CC BY 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AMoses_parting_the_sea_penghu.jpg" target="_blank" rel="noopener">kuibishan.jpg</a> — Buuugi，CC BY 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AJuguang_Tower_20180727.jpg" target="_blank" rel="noopener">kinmen-juguang.jpg</a> — 姜 明雄，CC0（Wikimedia Commons）</li>
     </ul>
   </section>
 </main>
@@ -148,8 +587,11 @@
   <div class="wrap">
     <p><strong>島嶼慢遊 Taiwan</strong> — 台灣特色景點行銷與行程規劃示範網站</p>
     <p>照片授權見上方清單；景點資訊僅供行程規劃參考，出發前請確認官方開放與交通資訊。</p>
+    <p><a href="admin.html">管理後台</a></p>
   </div>
 </footer>
+<button id="btn-top" class="btn btn-primary" type="button" hidden aria-label="回到頂部">↑ 頂部</button>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
