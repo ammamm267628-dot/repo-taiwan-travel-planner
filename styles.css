@@ -70,3 +70,39 @@ footer .wrap{max-width:1180px;margin:auto}
   .days{grid-template-columns:1fr}
   .day{break-inside:avoid;border:1px solid #999}
 }
+
+/* --- 強化版：地圖、美食、深色模式、互動 --- */
+:root{--muted:#43584f;--panel:#fff;--chip:#e6f2ee}
+html[data-theme="dark"]{--ink:#e8f0ec;--sand:#10201b;--line:#2c453c;--card:#1a2f28;--panel:#1a2f28;--muted:#b9cdc4;--chip:#23443a;--teal:#3ec9a7;--teal-d:#7fe3c8}
+html[data-theme="dark"] body{background:var(--sand)}
+html[data-theme="dark"] .lead,html[data-theme="dark"] .facts,html[data-theme="dark"] .credits,html[data-theme="dark"] .stop-info span{color:var(--muted)}
+html[data-theme="dark"] .filters,html[data-theme="dark"] .planner-tools,html[data-theme="dark"] .day{background:var(--panel)}
+html[data-theme="dark"] select,html[data-theme="dark"] input[type=search],html[data-theme="dark"] .stop-btns button,html[data-theme="dark"] .stop-btns select{background:#12261f;color:var(--ink);border-color:#3a5a4e}
+html[data-theme="dark"] .btn{background:#1a2f28;color:var(--teal-d)}
+html[data-theme="dark"] .btn-primary{background:var(--coral);color:#fff}
+html[data-theme="dark"] .tags span{background:var(--chip);color:var(--teal-d)}
+html[data-theme="dark"] .total{background:var(--chip)}
+html[data-theme="dark"] .stop{background:#12261f}
+.nav-theme{padding:.3rem .9rem;font-size:.92rem}
+.share-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;font-weight:700}
+.share-btn{color:#fff;border-color:rgba(255,255,255,.7)}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 34px rgba(23,53,43,.18)}
+.card img{transition:transform .4s ease}
+.card:hover img{transform:scale(1.04)}
+.booking-links{display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;font-size:.88rem;border-top:1px dashed var(--line);padding-top:.6rem;margin-top:.4rem}
+.booking-links a{font-weight:700}
+.audience{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1.2rem}
+.mini-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;box-shadow:0 4px 18px rgba(23,53,43,.06)}
+.mini-card h3{margin:.1rem 0 .4rem}
+.mini-card p{margin:.2rem 0;color:var(--muted)}
+.kw-title{margin:1.6rem 0 .4rem}
+.kw-chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.kw-chips button{border:1.5px solid var(--teal);background:var(--chip);color:var(--teal-d);border-radius:999px;padding:.35rem .95rem;font:inherit;font-weight:700;cursor:pointer}
+.kw-chips button:hover{background:var(--teal);color:#fff}
+#map{height:480px;border-radius:18px;border:1px solid var(--line);z-index:0;margin-top:1rem}
+.map-add{border:0;background:var(--coral);color:#fff;border-radius:999px;padding:.35rem .9rem;font-weight:700;cursor:pointer;margin-top:.4rem}
+.day-route{margin:.8rem 0 0}
+#btn-top{position:fixed;right:1rem;bottom:1rem;z-index:60;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+@media(max-width:640px){#map{height:360px}.nav{gap:.5rem}.nav nav{gap:.7rem;font-size:.95rem}}
+@media print{#map-section,#food,#why,#btn-top,.booking-links,.share-row{display:none!important}}
