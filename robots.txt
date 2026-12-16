@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ammamm267628-dot.github.io/repo-taiwan-travel-planner/sitemap.xml
