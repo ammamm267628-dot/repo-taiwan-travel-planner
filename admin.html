@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>管理後台｜島嶼慢遊 Taiwan</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>">
+<style>
+:root{--ink:#17352b;--teal:#0b6e5d;--teal-d:#084f43;--sand:#f7f2e7;--coral:#e4572e;--line:#e3ddd0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6}
+header{background:var(--teal-d);color:#fff;padding:1rem}
+header .wrap,main{max-width:1100px;margin:auto}
+main{padding:1rem}
+h1{margin:.2rem 0;font-size:1.6rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:1rem 0}
+.btn{display:inline-block;border:2px solid var(--teal);border-radius:999px;padding:.45rem 1.1rem;font-weight:700;cursor:pointer;background:#fff;color:var(--teal-d);font:inherit}
+.btn-primary{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn-danger{border-color:#b3261e;color:#b3261e}
+.btn:disabled{opacity:.55;cursor:default}
+label{display:grid;gap:.25rem;font-weight:700;font-size:.92rem}
+input,select,textarea{padding:.55rem .7rem;border:1.5px solid #b9c8c0;border-radius:10px;font:inherit;width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.9rem}
+.full{grid-column:1/-1}
+#msg{white-space:pre-wrap;border-radius:12px;padding:.8rem 1rem;display:none}
+#msg.ok{display:block;background:#e6f2ee}
+#msg.err{display:block;background:#fdecea;color:#7a1a14}
+table{width:100%;border-collapse:collapse}
+th,td{border-bottom:1px solid var(--line);padding:.5rem;text-align:left;vertical-align:middle}
+td img{width:72px;height:48px;object-fit:cover;border-radius:8px}
+.small{font-size:.88rem;color:#43584f}
+#preview{max-width:320px;border-radius:12px;margin-top:.5rem}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media(max-width:640px){th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>🏝️ 島嶼慢遊・管理後台</h1>
+<p>管理 repo <code>ammamm267628-dot/repo-taiwan-travel-planner</code> 的 <code>attractions.json</code>（branch: main）</p>
+</div></header>
+<main>
+<p id="msg" role="status"></p>
+
+<section class="card" id="login-card">
+<h2>登入</h2>
+<p>請輸入 GitHub Personal Access Token（fine-grained，只授權這個 repo 的 Contents Read and write）。</p>
+<p class="small"><strong>安全說明：</strong>Token 只會儲存在你這台裝置瀏覽器的 localStorage，並只傳送到 GitHub API（api.github.com）驗證與存檔；不會寫入 repo，也不會傳到任何其他地方。請勿把 Token 分享給任何人；共用電腦使用後請按「登出」清除。</p>
+<div class="grid">
+<label class="full">GitHub Token
+<input type="password" id="token" autocomplete="off" placeholder="github_pat_...">
+</label>
+</div>
+<p>
+<button class="btn btn-primary" id="btn-login" type="button">登入並載入景點</button>
+<button class="btn" id="btn-logout" type="button">登出（清除 Token）</button>
+<a class="btn" href="index.html">回網站首頁</a>
+</p>
+<p class="small">還沒有 Token？到 GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens 建立，Repository access 只選 <code>repo-taiwan-travel-planner</code>，Permissions 的 Contents 選 Read and write。</p>
+</section>
+
+<section class="card" id="list-card" hidden>
+<h2>景點列表 <span class="small" id="count"></span></h2>
+<p>
+<button class="btn btn-primary" id="btn-new" type="button">＋ 新增景點</button>
+<button class="btn" id="btn-reload" type="button">重新載入</button>
+</p>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>照片</th><th>名稱</th><th>地區・城市</th><th>操作</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</section>
+
+<section class="card" id="edit-card" hidden>
+<h2 id="edit-title">編輯景點</h2>
+<form id="edit-form">
+<div class="grid">
+<label>名稱（必填）<input id="f-name" required></label>
+<label>ID（英文小寫與連字號，必填）<input id="f-id" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+<label>地區
+<select id="f-region"><option>北部</option><option>中部</option><option>南部</option><option>東部</option><option>離島</option></select>
+</label>
+<label>城市<input id="f-city" required></label>
+<label>主題（逗號分隔）<input id="f-themes" placeholder="夜市,美食"></label>
+<label>建議停留時數<input id="f-hours" type="number" step="0.5" min="0" required></label>
+<label>預算估計 NT$<input id="f-budget" type="number" step="50" min="0" required></label>
+<label>緯度 lat<input id="f-lat" type="number" step="any" required></label>
+<label>經度 lng<input id="f-lng" type="number" step="any" required></label>
+<label class="full">照片 URL（Wikimedia Commons 真實照片連結）
+<input id="f-img" type="url" required placeholder="https://commons.wikimedia.org/wiki/Special:FilePath/...?width=1600">
+</label>
+<label class="full">照片替代文字 alt<input id="f-alt"></label>
+<label class="full">介紹<textarea id="f-intro" rows="3" required></textarea></label>
+<label>最佳時節<input id="f-season"></label>
+<label>交通提示<input id="f-transport"></label>
+</div>
+<img id="preview" alt="照片預覽">
+<p>
+<button class="btn btn-primary" type="submit" id="btn-save">儲存並發布到 GitHub</button>
+<button class="btn" type="button" id="btn-cancel">取消</button>
+<button class="btn btn-danger" type="button" id="btn-delete">刪除這個景點</button>
+</p>
+<p class="small">儲存後 GitHub Pages 約 1 分鐘更新網站；範例路線與美食資料會原樣保留。</p>
+</form>
+</section>
+</main>
+
+<script>
+"use strict";
+const OWNER="ammamm267628-dot", REPO="repo-taiwan-travel-planner", BRANCH="main", PATH="attractions.json";
+const API="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+PATH;
+const $=s=>document.querySelector(s);
+let token=localStorage.getItem("taiwan-admin-token")||"";
+let data=null, sha=null, editingIndex=-1;
+
+function msg(text,ok){
+  const el=$("#msg"); el.textContent=text; el.className=ok?"ok":"err";
+  el.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function headers(){
+  return {"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+}
+function b64ToUtf8(b64){
+  const bin=atob(b64.replace(/\n/g,""));
+  const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function utf8ToB64(text){
+  const bytes=new TextEncoder().encode(text);
+  let bin=""; bytes.forEach(b=>bin+=String.fromCharCode(b));
+  return btoa(bin);
+}
+async function loadData(){
+  if(!token){ msg("尚未登入：請先輸入 GitHub Token。",false); return; }
+  msg("載入中…",true);
+  let res;
+  try{
+    res=await fetch(API+"?ref="+BRANCH,{headers:headers()});
+  }catch(e){ msg("連線失敗，請檢查網路後再試。",false); return; }
+  if(res.status===401){ msg("登入失敗（401）：Token 無效或已過期，請重新建立 Token 後再登入。",false); return; }
+  if(res.status===403){ msg("權限不足（403）：請確認 Token 有授權這個 repo，且 Contents 權限為 Read and write。",false); return; }
+  if(res.status===404){ msg("找不到 attractions.json（404）：請確認 repo 與檔案已部署，或 Token 有存取這個 repo 的權限。",false); return; }
+  if(!res.ok){ msg("載入失敗（HTTP "+res.status+"），請稍後再試。",false); return; }
+  const json=await res.json();
+  sha=json.sha;
+  try{ data=JSON.parse(b64ToUtf8(json.content)); }
+  catch(e){ msg("attractions.json 內容解析失敗，請檢查檔案格式。",false); return; }
+  if(!Array.isArray(data.attractions)) data.attractions=[];
+  $("#list-card").hidden=false;
+  renderList();
+  msg("登入成功，已載入 "+data.attractions.length+" 個景點。",true);
+}
+function renderList(){
+  $("#count").textContent="（共 "+data.attractions.length+" 個）";
+  $("#rows").innerHTML=data.attractions.map((a,i)=>`
+    <tr>
+      <td><img src="${a.img}" alt="${a.alt||a.name}" loading="lazy"></td>
+      <td><strong>${a.name}</strong><br><span class="small">${a.id}</span></td>
+      <td>${a.region}・${a.city}</td>
+      <td><button class="btn" type="button" data-edit="${i}">編輯</button></td>
+    </tr>`).join("");
+  document.querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>openEdit(Number(b.dataset.edit))));
+}
+function openEdit(i){
+  editingIndex=i;
+  const a=i>=0?data.attractions[i]:{id:"",name:"",region:"北部",city:"",themes:[],img:"",alt:"",intro:"",hours:2,budget:300,season:"",transport:"",lat:23.7,lng:120.95};
+  $("#edit-title").textContent=i>=0?"編輯景點："+a.name:"新增景點";
+  $("#f-name").value=a.name; $("#f-id").value=a.id; $("#f-region").value=a.region;
+  $("#f-city").value=a.city; $("#f-themes").value=(a.themes||[]).join(",");
+  $("#f-hours").value=a.hours; $("#f-budget").value=a.budget;
+  $("#f-lat").value=a.lat; $("#f-lng").value=a.lng;
+  $("#f-img").value=a.img; $("#f-alt").value=a.alt||"";
+  $("#f-intro").value=a.intro; $("#f-season").value=a.season||"";
+  $("#f-transport").value=a.transport||"";
+  $("#preview").src=a.img||"";
+  $("#btn-delete").hidden=i<0;
+  $("#edit-card").hidden=false;
+  $("#edit-card").scrollIntoView({behavior:"smooth"});
+}
+async function saveData(actionLabel){
+  const btn=$("#btn-save"); btn.disabled=true;
+  msg("儲存中，正在 commit 到 GitHub…",true);
+  let res;
+  try{
+    res=await fetch(API,{
+      method:"PUT",
+      headers:{...headers(),"Content-Type":"application/json"},
+      body:JSON.stringify({
+        message:"Admin: "+actionLabel+" (attractions.json)",
+        content:utf8ToB64(JSON.stringify(data,null,1)+"\n"),
+        sha:sha,
+        branch:BRANCH
+      })
+    });
+  }catch(e){ btn.disabled=false; msg("連線失敗，尚未儲存，請檢查網路後再試。",false); return false; }
+  btn.disabled=false;
+  if(res.status===409||res.status===422){
+    msg("儲存衝突（檔案已被其他人更新，sha 過期）。正在重新載入最新版本，請確認後再編輯一次。",false);
+    await loadData(); return false;
+  }
+  if(res.status===401){ msg("登入已失效（401），請重新登入。",false); return false; }
+  if(res.status===403){ msg("權限不足（403）：Token 需要這個 repo 的 Contents Read and write 權限。",false); return false; }
+  if(!res.ok){ msg("儲存失敗（HTTP "+res.status+"），請稍後再試。",false); return false; }
+  const json=await res.json();
+  sha=json.content.sha;
+  renderList();
+  msg("儲存成功！已 commit 到 GitHub，網站約 1 分鐘後更新。",true);
+  return true;
+}
+$("#btn-login").addEventListener("click",async()=>{
+  token=$("#token").value.trim()||token;
+  if(!token){ msg("請先輸入 GitHub Token。",false); return; }
+  localStorage.setItem("taiwan-admin-token",token);
+  $("#token").value="";
+  await loadData();
+});
+$("#btn-logout").addEventListener("click",()=>{
+  token=""; data=null; sha=null;
+  localStorage.removeItem("taiwan-admin-token");
+  $("#list-card").hidden=true; $("#edit-card").hidden=true;
+  msg("已登出，Token 已從這台裝置清除。",true);
+});
+$("#btn-reload").addEventListener("click",loadData);
+$("#btn-new").addEventListener("click",()=>openEdit(-1));
+$("#btn-cancel").addEventListener("click",()=>{ $("#edit-card").hidden=true; });
+$("#f-img").addEventListener("input",e=>{ $("#preview").src=e.target.value; });
+$("#edit-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const a={
+    id:$("#f-id").value.trim(),
+    name:$("#f-name").value.trim(),
+    region:$("#f-region").value,
+    city:$("#f-city").value.trim(),
+    themes:$("#f-themes").value.split(/[,，]/).map(s=>s.trim()).filter(Boolean),
+    img:$("#f-img").value.trim(),
+    alt:$("#f-alt").value.trim(),
+    intro:$("#f-intro").value.trim(),
+    hours:Number($("#f-hours").value),
+    budget:Number($("#f-budget").value),
+    season:$("#f-season").value.trim(),
+    transport:$("#f-transport").value.trim(),
+    lat:Number($("#f-lat").value),
+    lng:Number($("#f-lng").value)
+  };
+  const dup=data.attractions.findIndex((x,i)=>x.id===a.id&&i!==editingIndex);
+  if(dup>=0){ msg("ID 已被其他景點使用，請換一個 ID。",false); return; }
+  if(editingIndex>=0) data.attractions[editingIndex]=a;
+  else data.attractions.push(a);
+  if(await saveData((editingIndex>=0?"update ":"add ")+a.id)) $("#edit-card").hidden=true;
+});
+$("#btn-delete").addEventListener("click",async()=>{
+  if(editingIndex<0) return;
+  const a=data.attractions[editingIndex];
+  if(!confirm("確定刪除「"+a.name+"」？儲存後網站會移除這個景點。")) return;
+  data.attractions.splice(editingIndex,1);
+  if(await saveData("delete "+a.id)) $("#edit-card").hidden=true;
+});
+if(token) loadData();
+</script>
+</body>
+</html>
