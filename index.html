@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>島嶼慢遊｜台灣特色景點 × 行程規劃器</title>
+<meta name="description" content="精選台灣24個特色景點真實照片與介紹：台北101、九份、日月潭、阿里山、太魯閣、墾丁、澎湖、蘭嶼。用免費行程規劃器依天數排好你的台灣之旅，估算時間與預算，一鍵列印或分享。">
+<meta name="keywords" content="台灣旅遊,台灣景點,行程規劃,九份,日月潭,太魯閣,阿里山,墾丁,澎湖,蘭嶼">
+<meta property="og:type" content="website">
+<meta property="og:title" content="島嶼慢遊｜台灣特色景點 × 行程規劃器">
+<meta property="og:description" content="24個台灣特色景點真實照片，免費規劃你的台灣旅行行程，估算時間與預算。">
+<meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Jiufen%2C%20November%2027%2C%202024%20-%20181.jpg?width=1600">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#attractions">跳到景點列表</a>
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="#">🏝️ 島嶼慢遊 Taiwan</a>
+    <nav aria-label="主要導覽">
+      <a href="#attractions">特色景點</a>
+      <a href="#planner">行程規劃器</a>
+      <a href="#presets">精選路線</a>
+      <a href="#credits">圖片授權</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="bg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Jiufen%2C%20November%2027%2C%202024%20-%20181.jpg?width=1600" alt="九份山城燈火與山海夜色" width="1600" height="1200">
+  <div class="hero-inner">
+    <p class="eyebrow">TAIWAN · 寶島之旅</p>
+    <h1>從台北101到蘭嶼，<br>把台灣排進你的假期</h1>
+    <p>24 個特色景點真實照片、交通與預算全整理。挑景點、排天數、算預算，三分鐘完成專屬於你的台灣行程。</p>
+    <a class="btn btn-primary" href="#planner">開始規劃行程</a>
+    <a class="btn" href="#attractions">先逛景點</a>
+  </div>
+</section>
+
+<main>
+  <section class="block" aria-label="台灣旅遊亮點">
+    <h2>為什麼是台灣？</h2>
+    <p class="lead">三萬六千平方公里裡，塞滿了三千公尺高山、世界級峽谷、百年老街與離島海景。高鐵與台鐵串起全島，夜市美食密度全球第一——這是全世界最容易自助旅行的島嶼之一。</p>
+    <div class="stats">
+      <div class="stat"><b>24</b>精選特色景點</div>
+      <div class="stat"><b>5 大區</b>北中南東與離島</div>
+      <div class="stat"><b>1–7 天</b>彈性行程規劃</div>
+      <div class="stat"><b>NT$ 預算</b>自動估算總花費</div>
+    </div>
+  </section>
+
+  <section class="block" id="presets">
+    <h2>精選路線，一鍵載入</h2>
+    <p class="lead">沒靈感？先載入一條經典三天路線，再依喜好增刪景點。</p>
+    <div class="presets">
+      <button class="btn" data-preset="north">🏙️ 北台灣 3 天</button>
+      <button class="btn" data-preset="central">🏔️ 中台灣 3 天</button>
+      <button class="btn" data-preset="south">🌴 南台灣 3 天</button>
+      <button class="btn" data-preset="east">🌊 花東 3 天</button>
+    </div>
+  </section>
+
+  <section class="block" id="attractions">
+    <h2>特色景點</h2>
+    <p class="lead">依地區、主題或關鍵字篩選，點「加入行程」把景點排進你的旅程。所有照片皆為 Wikimedia Commons 真實攝影作品。</p>
+    <form class="filters" onsubmit="return false">
+      <label>地區
+        <select id="filter-region">
+          <option>全部</option><option>北部</option><option>中部</option>
+          <option>南部</option><option>東部</option><option>離島</option>
+        </select>
+      </label>
+      <label>主題
+        <select id="filter-theme"><option>全部</option></select>
+      </label>
+      <label>關鍵字搜尋
+        <input type="search" id="filter-keyword" placeholder="例如：夜景、溫泉、老街" aria-label="關鍵字搜尋景點">
+      </label>
+      <label>加入到
+        <select id="add-day" aria-label="選擇加入行程的第幾天"></select>
+      </label>
+      <span id="result-count" role="status"></span>
+    </form>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="block" id="planner">
+    <h2>行程規劃器</h2>
+    <p class="lead">設定旅行天數，用 ↑↓ 調整順序、選單跨天移動景點。行程會自動存在你的瀏覽器，也能列印、匯出或產生分享連結。</p>
+    <div class="planner-tools">
+      <label>旅行天數
+        <select id="trip-days">
+          <option value="1">1 天</option><option value="2">2 天</option>
+          <option value="3" selected>3 天</option><option value="4">4 天</option>
+          <option value="5">5 天</option><option value="6">6 天</option>
+          <option value="7">7 天</option>
+        </select>
+      </label>
+      <button class="btn btn-primary" id="btn-print">🖨️ 列印行程</button>
+      <button class="btn" id="btn-txt">匯出 .txt</button>
+      <button class="btn" id="btn-json">匯出 .json</button>
+      <button class="btn" id="btn-share">🔗 複製分享連結</button>
+      <button class="btn btn-ghost" id="btn-clear">清空行程</button>
+      <span id="share-msg" role="status"></span>
+    </div>
+    <div class="days" id="days"></div>
+    <p class="total" id="total" role="status"></p>
+    <p class="empty">預算為每人門票與在地小額消費估算，不含跨縣市交通與住宿；景點開放狀況與票價請以官方公告為準。</p>
+  </section>
+
+  <section class="block" id="credits">
+    <h2>圖片來源與授權</h2>
+    <p class="lead">本站所有照片皆為真實攝影作品，取自 Wikimedia Commons，依各檔案授權使用並標示作者；照片經縮放壓縮以利載入。完整清單見 <a href="CREDITS.md">CREDITS.md</a>。</p>
+    <ul class="credits">
+<li><a href="https://commons.wikimedia.org/wiki/File%3AJiufen%2C_November_27%2C_2024_-_181.jpg" target="_blank" rel="noopener">hero.jpg</a> — Another Believer，CC BY-SA 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3A101_Tower_%28Taipei%29%2C_2005.jpg" target="_blank" rel="noopener">taipei101.jpg</a> — Unknown author Unknown author，Public domain（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ATaipei_Taiwan_National-Palace-Museum-04.jpg" target="_blank" rel="noopener">npm.jpg</a> — CEphoto, Uwe Aranas，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3A2008-03-08_Bangka_Lungshan_Temple_01.jpg" target="_blank" rel="noopener">longshan.jpg</a> — bizmac，CC BY 2.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AJiufen_Qingyun_Temple%2C_Taiwan%2C_2024.jpg" target="_blank" rel="noopener">jiufen.jpg</a> — Another Believer，CC BY-SA 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AYangmingshan_National_Park%2C_Hermes_Li%2C_03.jpg" target="_blank" rel="noopener">yangmingshan.jpg</a> — Hermesli，CC BY-SA 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AFullon_Hotel_Tamsui_Fishermen%E2%80%99s_Wharf_and_fishing_boats_-_2015.jpg" target="_blank" rel="noopener">tamsui.jpg</a> — 牛糞，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ATourists_around_the_mushroom_rock_named_Queen%27s_head_at_Yehliu_20181027.jpg" target="_blank" rel="noopener">yehliu.jpg</a> — 姜 明雄，CC0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ATaiping_Mountain%27s_Forest_Railway_Station.jpg" target="_blank" rel="noopener">taipingshan.jpg</a> — Bob Tan，CC BY 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ANational_Taichung_Theater_2019.jpg" target="_blank" rel="noopener">taichung-opera.jpg</a> — Nico Kaiser，CC BY 2.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AWind_power_generation_in_Gaomei_Wetland.jpg" target="_blank" rel="noopener">gaomei.jpg</a> — Rick888chen，CC BY-SA 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ANantou-County_Taiwan_Sun-Moon-Lake-Ropeway-02.jpg" target="_blank" rel="noopener">sunmoonlake.jpg</a> — CEphoto, Uwe Aranas，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AEvergreen_grassland.jpg" target="_blank" rel="noopener">cingjing.jpg</a> — Extremes Tim from Taiwan，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ALukang_Longshan_Temple%2C_Taiwan.jpg" target="_blank" rel="noopener">lukang.jpg</a> — 蔡家芸，CC BY-SA 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AJust_after_sunrise_in_Alishan_2019.jpg" target="_blank" rel="noopener">alishan.jpg</a> — Unknown author Unknown author，Attribution（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ATainan_Taiwan_Fort-Provintia-01.jpg" target="_blank" rel="noopener">chihkan.jpg</a> — CEphoto, Uwe Aranas，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ATainan_Taiwan_Fort-Zeelandia-01.jpg" target="_blank" rel="noopener">anping.jpg</a> — CEphoto, Uwe Aranas，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3APier-2_Art_Center.jpg" target="_blank" rel="noopener">pier2.jpg</a> — Anav Rin from Gushan, Kaohsiung, Taipei，CC BY 2.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AEluanbi_Lighthouse%2C_Kenting_National_Park%2C_Pingtung_County%2C_Taiwan.jpg" target="_blank" rel="noopener">kenting.jpg</a> — Graphium，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ATaroko-Gorge_Hualien_Taiwan_Pudu-Bridge-at-Taroko-National-Park-01.jpg" target="_blank" rel="noopener">taroko.jpg</a> — CEphoto, Uwe Aranas，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ATaiwan_2009_CingShui_Cliffs_on_SuHua_Highway_FRD_6762_Pano_Extracted.jpg" target="_blank" rel="noopener">qingshui.jpg</a> — Fred Hsu，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3AQIXINGTAN_beach_taiwan.jpg" target="_blank" rel="noopener">qixingtan.jpg</a> — Mamtapawar512，CC BY-SA 4.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ATaitung-County_Taiwan_Sansiantai-Bridge-01.jpg" target="_blank" rel="noopener">sanxiantai.jpg</a> — CEphoto, Uwe Aranas，CC BY-SA 3.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3APenghu_Great_Bridge_20150619.jpg" target="_blank" rel="noopener">penghu.jpg</a> — 翁維德 (Wei-Te Wong)，CC BY-SA 2.0（Wikimedia Commons）</li>
+<li><a href="https://commons.wikimedia.org/wiki/File%3ALanyu_landscape_-_Taiwan.jpg" target="_blank" rel="noopener">lanyu.jpg</a> — 白士 李，CC BY 2.0（Wikimedia Commons）</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>島嶼慢遊 Taiwan</strong> — 台灣特色景點行銷與行程規劃示範網站</p>
+    <p>照片授權見上方清單；景點資訊僅供行程規劃參考，出發前請確認官方開放與交通資訊。</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
