@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>管理後台儀表板｜島嶼慢遊 Taiwan</title>
+<title>後台｜島嶼慢遊</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>">
 <script>
 /* 先套用已儲存的主題，避免閃爍 */
@@ -45,7 +45,7 @@ input,select,textarea{padding:.55rem .7rem;border:1.5px solid var(--line);border
 
 /* ---------- 登入畫面 ---------- */
 .login-wrap{min-height:100dvh;display:grid;place-items:center;padding:1.2rem;background:radial-gradient(900px 500px at 20% -10%,rgba(11,110,93,.35),transparent),radial-gradient(700px 420px at 110% 110%,rgba(228,87,46,.28),transparent),var(--bg)}
-.login-card{width:min(520px,100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:2rem 2rem 1.6rem}
+.login-card{width:min(420px,100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:2rem 2rem 1.6rem}
 .login-card .logo{font-size:2.4rem;line-height:1}
 .login-card h1{margin:.4rem 0 .2rem;font-size:1.7rem}
 .login-card .sub{color:var(--muted);margin:0 0 1.2rem}
@@ -128,46 +128,46 @@ th button.sort{background:none;border:0;font:inherit;font-weight:700;color:inher
 <div class="login-wrap" id="login-view">
   <section class="login-card" aria-labelledby="login-title">
     <div class="logo" aria-hidden="true">🏝️</div>
-    <h1 id="login-title">島嶼慢遊・管理後台</h1>
-    <p class="sub">儀表板登入 — 管理 <code>ammamm267628-dot/repo-taiwan-travel-planner</code> 的 <code>attractions.json</code>（branch: main）</p>
+    <h1 id="login-title">島嶼慢遊・後台</h1>
+    <p class="sub">輸入鑰匙登入</p>
     <p id="msg-login" role="status"></p>
-    <label>GitHub Token（fine-grained）
-      <input type="password" id="token" autocomplete="off" placeholder="github_pat_...">
+    <label>登入鑰匙
+      <input type="password" id="token" autocomplete="off" placeholder="貼上鑰匙">
     </label>
     <div class="actions">
-      <button class="btn btn-primary" id="btn-login" type="button">登入儀表板</button>
-      <a class="btn" href="index.html">回網站首頁</a>
-      <button class="btn" id="btn-theme-login" type="button" aria-label="切換深色模式">🌙 深色模式</button>
+      <button class="btn btn-primary" id="btn-login" type="button">登入</button>
+      <a class="btn" href="index.html">回網站</a>
+      <button class="btn" id="btn-theme-login" type="button" aria-label="切換深淺色">🌙 深色</button>
     </div>
-    <p class="security"><strong>安全說明：</strong>Token 只會儲存在你這台裝置瀏覽器的 localStorage，並只傳送到 GitHub API（api.github.com）驗證與存檔；不會寫入 repo，也不會傳到任何其他地方。請勿把 Token 分享給任何人；共用電腦使用後請按「登出」清除。</p>
-    <p class="small">還沒有 Token？到 GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens 建立，Repository access 只選 <code>repo-taiwan-travel-planner</code>，Permissions 的 Contents 選 Read and write。</p>
+    <p class="security">鑰匙只存在這台裝置，不要傳給任何人。</p>
+    <p class="small">還沒有鑰匙？跟 Muse 說，我帶你建立。</p>
   </section>
 </div>
 
 <!-- ===== 儀表板 ===== -->
 <div class="shell" id="app-view" hidden>
   <aside class="sidebar">
-    <div class="brand">🏝️ 島嶼慢遊<small>管理後台儀表板<br>ammamm267628-dot/repo-taiwan-travel-planner</small></div>
-    <nav class="nav" aria-label="後台導覽">
-      <button type="button" data-view="dashboard" aria-current="page">📊 總覽儀表板</button>
-      <button type="button" data-view="manage">🗂️ 景點管理</button>
-      <button type="button" id="nav-new">➕ 新增景點</button>
-      <a href="index.html">🌐 回網站首頁</a>
-      <button type="button" id="btn-theme" aria-label="切換深色模式">🌙 深色模式</button>
+    <div class="brand">🏝️ 島嶼慢遊<small>後台</small></div>
+    <nav class="nav" aria-label="後台">
+      <button type="button" data-view="dashboard" aria-current="page">📊 總覽</button>
+      <button type="button" data-view="manage">🗂️ 景點</button>
+      <button type="button" id="nav-new">➕ 新增</button>
+      <a href="index.html">🌐 回網站</a>
+      <button type="button" id="btn-theme" aria-label="切換深淺色">🌙 深色</button>
     </nav>
     <div class="spacer"></div>
     <nav class="nav" aria-label="帳號">
-      <button type="button" id="btn-logout">🚪 登出（清除 Token）</button>
+      <button type="button" id="btn-logout">🚪 登出</button>
     </nav>
   </aside>
 
   <div class="main">
     <header class="topbar">
-      <h1 id="page-title">總覽儀表板</h1>
+      <h1 id="page-title">總覽</h1>
       <div class="status">
         <span class="pill"><span class="dot" id="login-dot"></span><span id="login-state">未登入</span></span>
-        <span class="pill" id="save-state">尚未儲存</span>
-        <button class="btn btn-sm" id="btn-reload" type="button">↻ 重新載入</button>
+        <span class="pill" id="save-state">—</span>
+        <button class="btn btn-sm" id="btn-reload" type="button">↻ 更新</button>
       </div>
     </header>
 
@@ -175,15 +175,15 @@ th button.sort{background:none;border:0;font:inherit;font-weight:700;color:inher
       <p id="msg" role="status"></p>
 
       <!-- 總覽 -->
-      <section class="view" id="view-dashboard" aria-label="總覽儀表板">
+      <section class="view" id="view-dashboard" aria-label="總覽">
         <div class="stats" id="stats"></div>
         <div class="cols">
           <section class="panel" aria-labelledby="region-chart-title">
-            <h2 id="region-chart-title">各地區景點分布</h2>
+            <h2 id="region-chart-title">地區分布</h2>
             <div id="region-chart"></div>
           </section>
           <section class="panel" aria-labelledby="theme-title">
-            <h2 id="theme-title">熱門主題標籤</h2>
+            <h2 id="theme-title">熱門主題</h2>
             <div id="theme-rank"></div>
           </section>
         </div>
@@ -194,20 +194,20 @@ th button.sort{background:none;border:0;font:inherit;font-weight:700;color:inher
       </section>
 
       <!-- 景點管理 -->
-      <section class="view" id="view-manage" aria-label="景點管理" hidden>
+      <section class="view" id="view-manage" aria-label="景點" hidden>
         <section class="panel">
-          <h2>景點管理 <span class="small" id="count"></span></h2>
+          <h2>景點 <span class="small" id="count"></span></h2>
           <div class="toolbar">
-            <label class="grow">搜尋景點
-              <input type="search" id="q" placeholder="名稱、城市或 ID…">
+            <label class="grow">搜尋
+              <input type="search" id="q" placeholder="名稱或城市">
             </label>
-            <label>地區篩選
+            <label>地區
               <select id="filter-region">
-                <option value="">全部地區</option><option>北部</option><option>中部</option>
+                <option value="">全部</option><option>北部</option><option>中部</option>
                 <option>南部</option><option>東部</option><option>離島</option>
               </select>
             </label>
-            <button class="btn btn-primary" id="btn-new" type="button">＋ 新增景點</button>
+            <button class="btn btn-primary" id="btn-new" type="button">＋ 新增</button>
           </div>
           <div id="table-slot-manage"></div>
         </section>
@@ -216,35 +216,35 @@ th button.sort{background:none;border:0;font:inherit;font-weight:700;color:inher
       <!-- 編輯 -->
       <section class="view" id="view-edit" aria-label="編輯景點" hidden>
         <section class="panel">
-          <h2 id="edit-title">編輯景點</h2>
+          <h2 id="edit-title">編輯</h2>
           <form id="edit-form">
             <div class="grid">
-              <label>名稱（必填）<input id="f-name" required></label>
-              <label>ID（英文小寫與連字號，必填）<input id="f-id" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
+              <label>名稱<input id="f-name" required></label>
+              <label>ID（英文）<input id="f-id" required pattern="[a-z0-9]+(-[a-z0-9]+)*"></label>
               <label>地區
                 <select id="f-region"><option>北部</option><option>中部</option><option>南部</option><option>東部</option><option>離島</option></select>
               </label>
               <label>城市<input id="f-city" required></label>
-              <label>主題（逗號分隔）<input id="f-themes" placeholder="夜市,美食"></label>
-              <label>建議停留時數<input id="f-hours" type="number" step="0.5" min="0" required></label>
-              <label>預算估計 NT$<input id="f-budget" type="number" step="50" min="0" required></label>
-              <label>緯度 lat<input id="f-lat" type="number" step="any" required></label>
-              <label>經度 lng<input id="f-lng" type="number" step="any" required></label>
-              <label class="full">照片 URL（Wikimedia Commons 真實照片連結）
-                <input id="f-img" type="url" required placeholder="https://commons.wikimedia.org/wiki/Special:FilePath/...?width=1600">
+              <label>主題<input id="f-themes" placeholder="夜市,美食"></label>
+              <label>停留時數<input id="f-hours" type="number" step="0.5" min="0" required></label>
+              <label>預算 NT$<input id="f-budget" type="number" step="50" min="0" required></label>
+              <label>緯度<input id="f-lat" type="number" step="any" required></label>
+              <label>經度<input id="f-lng" type="number" step="any" required></label>
+              <label class="full">照片連結
+                <input id="f-img" type="url" required placeholder="https://…">
               </label>
-              <label class="full">照片替代文字 alt<input id="f-alt"></label>
+              <label class="full">照片說明<input id="f-alt"></label>
               <label class="full">介紹<textarea id="f-intro" rows="3" required></textarea></label>
-              <label>最佳時節<input id="f-season"></label>
-              <label>交通提示<input id="f-transport"></label>
+              <label>時節<input id="f-season"></label>
+              <label>交通<input id="f-transport"></label>
             </div>
-            <img id="preview" alt="照片預覽">
+            <img id="preview" alt="預覽">
             <div class="form-actions">
-              <button class="btn btn-primary" type="submit" id="btn-save">儲存並發布到 GitHub</button>
+              <button class="btn btn-primary" type="submit" id="btn-save">儲存</button>
               <button class="btn" type="button" id="btn-cancel">取消</button>
-              <button class="btn btn-danger" type="button" id="btn-delete">刪除這個景點</button>
+              <button class="btn btn-danger" type="button" id="btn-delete">刪除</button>
             </div>
-            <p class="small">儲存後 GitHub Pages 約 1 分鐘更新網站；範例路線與美食資料會原樣保留。</p>
+            <p class="small">儲存後約 1 分鐘更新。</p>
           </form>
         </section>
       </section>
@@ -276,7 +276,7 @@ function msg(text,ok){
 }
 function setLoginState(on){
   $("#login-dot").classList.toggle("on",on);
-  $("#login-state").textContent=on?"已登入 GitHub":"未登入";
+  $("#login-state").textContent=on?"已登入":"未登入";
 }
 function showView(name){
   ["dashboard","manage","edit"].forEach(v=>{ $("#view-"+v).hidden=v!==name; });
@@ -284,7 +284,7 @@ function showView(name){
     if(b.dataset.view===name) b.setAttribute("aria-current","page");
     else b.removeAttribute("aria-current");
   });
-  $("#page-title").textContent={dashboard:"總覽儀表板",manage:"景點管理",edit:$("#edit-title").textContent}[name];
+  $("#page-title").textContent={dashboard:"總覽",manage:"景點",edit:$("#edit-title").textContent}[name];
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function headers(){
@@ -301,27 +301,27 @@ function utf8ToB64(text){
   return btoa(bin);
 }
 async function loadData(){
-  if(!token){ msg("尚未登入：請先輸入 GitHub Token。",false); return; }
+  if(!token){ msg("請先輸入鑰匙。",false); return; }
   msg("載入中…",true);
   let res;
   try{
     res=await fetch(API+"?ref="+BRANCH,{headers:headers()});
-  }catch(e){ msg("連線失敗，請檢查網路後再試。",false); return; }
-  if(res.status===401){ msg("登入失敗（401）：Token 無效或已過期，請重新建立 Token 後再登入。",false); return; }
-  if(res.status===403){ msg("權限不足（403）：請確認 Token 有授權這個 repo，且 Contents 權限為 Read and write。",false); return; }
-  if(res.status===404){ msg("找不到 attractions.json（404）：請確認 repo 與檔案已部署，或 Token 有存取這個 repo 的權限。",false); return; }
-  if(!res.ok){ msg("載入失敗（HTTP "+res.status+"），請稍後再試。",false); return; }
+  }catch(e){ msg("連線失敗，請再試一次。",false); return; }
+  if(res.status===401){ msg("登入失敗：鑰匙無效或已過期。",false); return; }
+  if(res.status===403){ msg("登入失敗：這把鑰匙沒有權限。",false); return; }
+  if(res.status===404){ msg("找不到資料，請跟 Muse 說。",false); return; }
+  if(!res.ok){ msg("載入失敗，請再試一次。",false); return; }
   const json=await res.json();
   sha=json.sha;
   try{ data=JSON.parse(b64ToUtf8(json.content)); }
-  catch(e){ msg("attractions.json 內容解析失敗，請檢查檔案格式。",false); return; }
+  catch(e){ msg("資料讀取失敗，請跟 Muse 說。",false); return; }
   if(!Array.isArray(data.attractions)) data.attractions=[];
   $("#login-view").hidden=true;
   $("#app-view").hidden=false;
   setLoginState(true);
   renderAll();
   showView("dashboard");
-  msg("登入成功，已載入 "+data.attractions.length+" 個景點。",true);
+  msg("已載入 "+data.attractions.length+" 個景點。",true);
 }
 function regionCounts(){
   const c={}; REGIONS.forEach(r=>c[r]=0);
@@ -335,11 +335,11 @@ function renderStats(){
   const presets=data.presets?Object.keys(data.presets).length:0;
   const foods=Array.isArray(data.foods)?data.foods.length:0;
   const cards=[
-    [list.length,"景點總數"],
-    [presets,"範例路線"],
-    [foods,"美食項目"],
-    ["NT$ "+avgBudget.toLocaleString(),"平均預算 / 景點"],
-    [avgHours+" 小時","平均停留時數"]
+    [list.length,"景點"],
+    [presets,"路線"],
+    [foods,"美食"],
+    ["NT$ "+avgBudget.toLocaleString(),"平均預算"],
+    [avgHours+" 小時","平均時數"]
   ];
   $("#stats").innerHTML=cards.map(([num,lbl])=>
     `<div class="stat"><div class="num">${esc(num)}</div><div class="lbl">${esc(lbl)}</div></div>`).join("");
@@ -347,15 +347,15 @@ function renderStats(){
   $("#region-chart").innerHTML=REGIONS.map(r=>`
     <div class="bar-row">
       <span>${r}</span>
-      <div class="bar-track" role="img" aria-label="${r} ${c[r]} 個景點"><div class="bar-fill" style="width:${Math.round(c[r]/max*100)}%"></div></div>
+      <div class="bar-track" role="img" aria-label="${r} ${c[r]} 個"><div class="bar-fill" style="width:${Math.round(c[r]/max*100)}%"></div></div>
       <span class="val">${c[r]}</span>
     </div>`).join("");
   const themes={};
   list.forEach(a=>(a.themes||[]).forEach(t=>themes[t]=(themes[t]||0)+1));
   const top=Object.entries(themes).sort((x,y)=>y[1]-x[1]).slice(0,10);
   $("#theme-rank").innerHTML=top.length?top.map(([t,n])=>
-    `<div class="theme-row"><span class="chip">${esc(t)}</span><strong>${n} 個景點</strong></div>`).join("")
-    :'<p class="small">尚無主題標籤。</p>';
+    `<div class="theme-row"><span class="chip">${esc(t)}</span><strong>${n} 個</strong></div>`).join("")
+    :'<p class="small">尚無主題。</p>';
 }
 function filteredList(){
   const q=($("#q").value||"").trim().toLowerCase();
@@ -383,20 +383,20 @@ function tableHTML(list){
   const rows=list.map(a=>`
     <tr>
       <td><img src="${esc(a.img)}" alt="${esc(a.alt||a.name)}" loading="lazy"></td>
-      <td><strong>${esc(a.name)}</strong><br><span class="small">${esc(a.id)}</span></td>
+      <td><strong>${esc(a.name)}</strong></td>
       <td>${esc(a.region)}</td>
       <td>${esc(a.city)}</td>
       <td>NT$ ${Number(a.budget).toLocaleString()}</td>
-      <td>${esc(a.hours)} 小時</td>
+      <td>${esc(a.hours)}</td>
       <td><div class="row-actions">
         <button class="btn btn-sm" type="button" data-edit="${a._i}">編輯</button>
         <button class="btn btn-sm btn-danger" type="button" data-del="${a._i}">刪除</button>
       </div></td>
     </tr>`).join("");
-  return `<div class="table-wrap"><table>${head}<tbody>${rows||'<tr><td colspan="7">沒有符合條件的景點。</td></tr>'}</tbody></table></div>`;
+  return `<div class="table-wrap"><table>${head}<tbody>${rows||'<tr><td colspan="7">找不到景點。</td></tr>'}</tbody></table></div>`;
 }
 function renderList(){
-  $("#count").textContent="（共 "+data.attractions.length+" 個）";
+  $("#count").textContent="（"+data.attractions.length+"）";
   const html=tableHTML(filteredList());
   $("#table-slot-dashboard").innerHTML=html;
   $("#table-slot-manage").innerHTML=html;
@@ -412,7 +412,7 @@ function renderAll(){ renderStats(); renderList(); }
 function openEdit(i){
   editingIndex=i;
   const a=i>=0?data.attractions[i]:{id:"",name:"",region:"北部",city:"",themes:[],img:"",alt:"",intro:"",hours:2,budget:300,season:"",transport:"",lat:23.7,lng:120.95};
-  $("#edit-title").textContent=i>=0?"編輯景點："+a.name:"新增景點";
+  $("#edit-title").textContent=i>=0?"編輯："+a.name:"新增";
   $("#f-name").value=a.name; $("#f-id").value=a.id; $("#f-region").value=a.region;
   $("#f-city").value=a.city; $("#f-themes").value=(a.themes||[]).join(",");
   $("#f-hours").value=a.hours; $("#f-budget").value=a.budget;
@@ -426,7 +426,7 @@ function openEdit(i){
 }
 async function saveData(actionLabel){
   const btn=$("#btn-save"); btn.disabled=true;
-  msg("儲存中，正在 commit 到 GitHub…",true);
+  msg("儲存中…",true);
   let res;
   try{
     res=await fetch(API,{
@@ -439,25 +439,25 @@ async function saveData(actionLabel){
         branch:BRANCH
       })
     });
-  }catch(e){ btn.disabled=false; msg("連線失敗，尚未儲存，請檢查網路後再試。",false); return false; }
+  }catch(e){ btn.disabled=false; msg("連線失敗，尚未儲存。",false); return false; }
   btn.disabled=false;
   if(res.status===409||res.status===422){
-    msg("儲存衝突（檔案已被其他人更新，sha 過期）。正在重新載入最新版本，請確認後再編輯一次。",false);
+    msg("資料已被更新，正在重新載入，請再編輯一次。",false);
     await loadData(); return false;
   }
-  if(res.status===401){ msg("登入已失效（401），請重新登入。",false); return false; }
-  if(res.status===403){ msg("權限不足（403）：Token 需要這個 repo 的 Contents Read and write 權限。",false); return false; }
-  if(!res.ok){ msg("儲存失敗（HTTP "+res.status+"），請稍後再試。",false); return false; }
+  if(res.status===401){ msg("登入已失效，請重新登入。",false); return false; }
+  if(res.status===403){ msg("這把鑰匙沒有儲存權限。",false); return false; }
+  if(!res.ok){ msg("儲存失敗，請再試一次。",false); return false; }
   const json=await res.json();
   sha=json.content.sha;
   renderAll();
-  msg("儲存成功！已 commit 到 GitHub，網站約 1 分鐘後更新。",true);
+  msg("儲存成功，約 1 分鐘後更新。",true);
   return true;
 }
 async function deleteAttraction(i){
   if(i<0||!data) return;
   const a=data.attractions[i];
-  if(!confirm("確定刪除「"+a.name+"」？儲存後網站會移除這個景點。")) return;
+  if(!confirm("確定刪除「"+a.name+"」？")) return;
   data.attractions.splice(i,1);
   if(await saveData("delete "+a.id)) showView("dashboard");
 }
@@ -465,13 +465,13 @@ function toggleTheme(){
   const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
   document.documentElement.dataset.theme=next;
   try{ localStorage.setItem("taiwan-admin-theme",next); }catch(e){}
-  const label=next==="dark"?"☀️ 淺色模式":"🌙 深色模式";
+  const label=next==="dark"?"☀️ 淺色":"🌙 深色";
   $("#btn-theme").textContent=label;
   $("#btn-theme-login").textContent=label;
 }
 if(document.documentElement.dataset.theme==="dark"){
-  $("#btn-theme").textContent="☀️ 淺色模式";
-  $("#btn-theme-login").textContent="☀️ 淺色模式";
+  $("#btn-theme").textContent="☀️ 淺色";
+  $("#btn-theme-login").textContent="☀️ 淺色";
 }
 $("#btn-theme").addEventListener("click",toggleTheme);
 $("#btn-theme-login").addEventListener("click",toggleTheme);
@@ -479,7 +479,7 @@ document.querySelectorAll(".nav [data-view]").forEach(b=>b.addEventListener("cli
 $("#nav-new").addEventListener("click",()=>openEdit(-1));
 $("#btn-login").addEventListener("click",async()=>{
   token=$("#token").value.trim()||token;
-  if(!token){ msg("請先輸入 GitHub Token。",false); return; }
+  if(!token){ msg("請先輸入鑰匙。",false); return; }
   localStorage.setItem("taiwan-admin-token",token);
   $("#token").value="";
   await loadData();
@@ -491,7 +491,7 @@ $("#btn-logout").addEventListener("click",()=>{
   setLoginState(false);
   $("#app-view").hidden=true;
   $("#login-view").hidden=false;
-  msg("已登出，Token 已從這台裝置清除。",true);
+  msg("已登出。",true);
 });
 $("#btn-reload").addEventListener("click",loadData);
 $("#btn-new").addEventListener("click",()=>openEdit(-1));
@@ -518,7 +518,7 @@ $("#edit-form").addEventListener("submit",async e=>{
     lng:Number($("#f-lng").value)
   };
   const dup=data.attractions.findIndex((x,i)=>x.id===a.id&&i!==editingIndex);
-  if(dup>=0){ msg("ID 已被其他景點使用，請換一個 ID。",false); return; }
+  if(dup>=0){ msg("ID 重複，請換一個。",false); return; }
   if(editingIndex>=0) data.attractions[editingIndex]=a;
   else data.attractions.push(a);
   if(await saveData((editingIndex>=0?"update ":"add ")+a.id)) showView("dashboard");
