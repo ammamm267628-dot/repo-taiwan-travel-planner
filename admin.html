@@ -129,18 +129,16 @@ th button.sort{background:none;border:0;font:inherit;font-weight:700;color:inher
   <section class="login-card" aria-labelledby="login-title">
     <div class="logo" aria-hidden="true">🏝️</div>
     <h1 id="login-title">島嶼慢遊・後台</h1>
-    <p class="sub">輸入鑰匙登入</p>
+    <p class="sub">管理員登入</p>
     <p id="msg-login" role="status"></p>
-    <label>登入鑰匙
-      <input type="password" id="token" autocomplete="off" placeholder="貼上鑰匙">
+    <label>登入碼
+      <input type="password" id="token" autocomplete="off" placeholder="請輸入登入碼">
     </label>
     <div class="actions">
       <button class="btn btn-primary" id="btn-login" type="button">登入</button>
       <a class="btn" href="index.html">回網站</a>
       <button class="btn" id="btn-theme-login" type="button" aria-label="切換深淺色">🌙 深色</button>
     </div>
-    <p class="security">鑰匙只存在這台裝置，不要傳給任何人。</p>
-    <p class="small">還沒有鑰匙？跟 Muse 說，我帶你建立。</p>
   </section>
 </div>
 
@@ -301,20 +299,20 @@ function utf8ToB64(text){
   return btoa(bin);
 }
 async function loadData(){
-  if(!token){ msg("請先輸入鑰匙。",false); return; }
+  if(!token){ msg("請先輸入登入碼。",false); return; }
   msg("載入中…",true);
   let res;
   try{
     res=await fetch(API+"?ref="+BRANCH,{headers:headers()});
   }catch(e){ msg("連線失敗，請再試一次。",false); return; }
-  if(res.status===401){ msg("登入失敗：鑰匙無效或已過期。",false); return; }
-  if(res.status===403){ msg("登入失敗：這把鑰匙沒有權限。",false); return; }
-  if(res.status===404){ msg("找不到資料，請跟 Muse 說。",false); return; }
+  if(res.status===401){ msg("登入失敗：登入碼無效或已過期。",false); return; }
+  if(res.status===403){ msg("登入失敗：沒有權限。",false); return; }
+  if(res.status===404){ msg("找不到資料。",false); return; }
   if(!res.ok){ msg("載入失敗，請再試一次。",false); return; }
   const json=await res.json();
   sha=json.sha;
   try{ data=JSON.parse(b64ToUtf8(json.content)); }
-  catch(e){ msg("資料讀取失敗，請跟 Muse 說。",false); return; }
+  catch(e){ msg("資料讀取失敗。",false); return; }
   if(!Array.isArray(data.attractions)) data.attractions=[];
   $("#login-view").hidden=true;
   $("#app-view").hidden=false;
@@ -446,7 +444,7 @@ async function saveData(actionLabel){
     await loadData(); return false;
   }
   if(res.status===401){ msg("登入已失效，請重新登入。",false); return false; }
-  if(res.status===403){ msg("這把鑰匙沒有儲存權限。",false); return false; }
+  if(res.status===403){ msg("沒有儲存權限。",false); return false; }
   if(!res.ok){ msg("儲存失敗，請再試一次。",false); return false; }
   const json=await res.json();
   sha=json.content.sha;
@@ -479,7 +477,7 @@ document.querySelectorAll(".nav [data-view]").forEach(b=>b.addEventListener("cli
 $("#nav-new").addEventListener("click",()=>openEdit(-1));
 $("#btn-login").addEventListener("click",async()=>{
   token=$("#token").value.trim()||token;
-  if(!token){ msg("請先輸入鑰匙。",false); return; }
+  if(!token){ msg("請先輸入登入碼。",false); return; }
   localStorage.setItem("taiwan-admin-token",token);
   $("#token").value="";
   await loadData();
